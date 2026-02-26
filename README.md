@@ -1,6 +1,6 @@
 <div align="center">
   <!-- Здесь будет ваша шапка-изображение. Сохраните файл как header.png в корне репозитория -->
-  <img src="assets/image.jpeg" alt="Vinyl Spin Creator" width="800">
+  <img src="assets/header.png" alt="Vinyl Spin Creator">
 </div>
 
 # 🎵 Vinyl Spin Creator
@@ -15,10 +15,10 @@
 Подпишись, чтобы не пропустить новые эффекты и вдохновляющие примеры!
 
 <p align="center">
-  <a href="https://youtube.com/@username" style="color:#FF0000; text-decoration:none; font-weight:bold; margin:0 10px;">🎬 YouTube</a> •
-  <a href="https://t.me/username" style="color:#0088CC; text-decoration:none; font-weight:bold; margin:0 10px;">📢 Telegram</a> •
-  <a href="https://vk.com/username" style="color:#4C75A3; text-decoration:none; font-weight:bold; margin:0 10px;">📘 VK</a> •
-  <a href="https://tiktok.com/@username" style="color:#000000; text-decoration:none; font-weight:bold; margin:0 10px;">🎵 TikTok</a>
+  <a href="" style="color:#FF0000; text-decoration:none; font-weight:bold; margin:0 10px;">🎬</a> •
+  <a href="https://t.me/alla_artsew_imagine" style="color:#0088CC; text-decoration:none; font-weight:bold; margin:0 10px;">📢 Telegram</a> •
+  <a href="" style="color:#4C75A3; text-decoration:none; font-weight:bold; margin:0 10px;">📘</a> •
+  <a href="" style="color:#000000; text-decoration:none; font-weight:bold; margin:0 10px;">🎵</a>
 </p>
 
 ---
@@ -29,13 +29,11 @@
 
 <table>
   <tr>
-    <td align="center"><img src="examples/example1.gif" width="200"><br><sub>Рок-пластинка</sub></td>
-    <td align="center"><img src="examples/example2.gif" width="200"><br><sub>Джаз-диск</sub></td>
-    <td align="center"><img src="examples/example3.gif" width="200"><br><sub>CD с этикеткой</sub></td>
+    <td align="center"><img src="assets/vinyl-spin4.gif" width="200"><br><sub>Рок-пластинка</sub></td>
+    <td align="center"><img src="assets/disc-rotation.gif" width="200"><br><sub>Джаз-диск</sub></td>
+    <td align="center"><img src="assets/vinyl-spin.gif" width="200"><br><sub>CD с этикеткой</sub></td>
   </tr>
 </table>
-
-> 💡 *Замените ссылки на свои GIF-файлы. Положите их в папку `examples/` в корне проекта.*
 
 ---
 
@@ -43,11 +41,11 @@
 
 Скачай три стильных PNG‑этикетки с прозрачным фоном — накладывай их на свои диски прямо в приложении:
 
-- [🥇 Классическая виниловая наклейка](overlays/vinyl_classic.png)
-- [🥈 Серебряный CD-логотип](overlays/cd_silver.png)
-- [🥉 Ретро-этикетка с волнами](overlays/retro_label.png)
+- [🥇 Классическая виниловая наклейка](assets/cover4.png)
+- [🥈 Серебряный CD-логотип](assets/disc.png)
+- [🥉 Ретро-этикетка с волнами](assets/cover1.png)
 
-> 📁 *Сохраните эти PNG в папку `overlays/` и скопируйте ссылки на них в ваш репозиторий.*
+> 📁 *Сохраните эти PNG и добавляйте как overlay.*
 
 ---
 
@@ -80,5 +78,5 @@
 ---
 
 <div align="center">
-  <sub>Сделано с ❤️ для меломанов и креаторов.</sub>
+  <sub>Сделано alla_artsew с ❤️ для меломанов и креаторов.</sub>
 </div>
