@@ -19,9 +19,17 @@
 <body>
 
 <div class="container">
-    <div class="cover-wrapper">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Ccircle cx='150' cy='150' r='150' fill='%23333'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dominant-baseline='middle'%3EВыберите%20изображение%3C/text%3E%3C/svg%3E"
+    <div>
+        <div class="cover-wrapper">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Ccircle cx='150' cy='150' r='150' fill='%23333'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dominant-baseline='middle'%3EВыберите%20изображение%3C/text%3E%3C/svg%3E"
              class="cover-image" id="coverImage" alt="Cover">
+        </div>
+        <div class="example-wrapper">
+            <center><label>💿 Пример вашего диска:</label></center>
+            <div class="cover-wrapper example">
+                <img src="https://allaartsew.github.io/spin/assets/vinyl-spin2.gif" class="cover-image" alt="Пример диска">
+            </div>
+        </div>
     </div>
 
     <div class="controls">
@@ -34,7 +42,7 @@
         <input type="file" id="overlayInput" accept="image/*">
 
         <div class="row">
-            <input type="checkbox" id="enableOverlay" checked>
+            <input type="checkbox" id="enableOverlay">
             <label for="enableOverlay">Включить наложение этикетки</label>
         </div>
 
@@ -55,8 +63,8 @@
             <option value="contain">Вписать целиком (contain)</option>
         </select>
 
-        <label>📊 Количество кадров: <span id="frameCountValue">20</span></label>
-        <input type="range" id="frameCount" min="10" max="40" value="20" step="1">
+        <label>📊 Количество кадров: <span id="frameCountValue">29</span></label>
+        <input type="range" id="frameCount" min="10" max="40" value="29" step="1">
 
         <label>⏱️ FPS: <span id="fpsValue">10</span></label>
         <input type="range" id="fps" min="5" max="20" value="10" step="1">
