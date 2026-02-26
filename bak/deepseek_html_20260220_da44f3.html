@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Suno Style Spin - GIF Creator (рабочая версия)</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .cover-wrapper {
+            width: 300px;
+            height: 300px;
+            position: relative;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cover-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: #0a0a0a;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .controls {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            min-width: 300px;
+        }
+
+        .controls h2 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .controls label {
+            display: block;
+            margin: 15px 0 5px;
+            color: #ccc;
+        }
+
+        .controls input[type="range"] {
+            width: 100%;
+            background: #333;
+            height: 5px;
+            border-radius: 5px;
+            -webkit-appearance: none;
+        }
+
+        .controls input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #1db954;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .controls input[type="file"] {
+            background: #333;
+            padding: 10px;
+            border-radius: 5px;
+            width: 100%;
+            border: 1px solid #444;
+            color: white;
+            cursor: pointer;
+        }
+
+        .controls input[type="file"]::-webkit-file-upload-button {
+            background: #1db954;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .controls button {
+            background: #1db954;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .controls button:hover {
+            background: #1ed760;
+        }
+
+        .controls button:disabled {
+            background: #444;
+            cursor: not-allowed;
+        }
+
+        .fps-indicator {
+            text-align: center;
+            color: #1db954;
+            margin: 10px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .progress {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1db954;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .status {
+            color: #1db954;
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .download-btn {
+            background: #4a4a4a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #5a5a5a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="cover-wrapper">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Ccircle cx='150' cy='150' r='150' fill='%23333'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dominant-baseline='middle'%3EВыберите%20изображение%3C/text%3E%3C/svg%3E"
+             class="cover-image" id="coverImage" alt="Cover">
+    </div>
+
+    <div class="controls">
+        <h2>🎵 Создание GIF-пластинки</h2>
+
+        <label>📁 Выберите изображение:</label>
+        <input type="file" id="imageInput" accept="image/*">
+
+        <label>📊 Количество кадров: <span id="frameCountValue">20</span></label>
+        <input type="range" id="frameCount" min="10" max="40" value="20" step="1">
+
+        <label>⏱️ FPS: <span id="fpsValue">10</span></label>
+        <input type="range" id="fps" min="5" max="20" value="10" step="1">
+
+        <div class="fps-indicator" id="durationInfo">
+            ⏱️ Длительность: 2.0s
+        </div>
+
+        <button id="createGifBtn">🎬 Создать GIF</button>
+
+        <div class="progress" id="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="status" id="status">
+            ⚡ Создание GIF...
+        </div>
+
+        <div id="downloadContainer" style="display: none;">
+            <a id="downloadLink" class="download-btn">📥 Скачать GIF</a>
+        </div>
+
+        <div class="note">
+            ⚡ GIF создаётся прямо в браузере. После завершения появится кнопка скачивания.
+        </div>
+    </div>
+</div>
+
+<!-- Подключаем gif.js (основная библиотека) -->
+<script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.min.js"></script>
+
+<script>
+    (function() {
+        // Содержимое gif.worker.js (встроенное, чтобы избежать MIME-ошибок)
+        const workerScript = `
+// gif.worker.js - встроенная версия
+(function() {
+    "use strict";
+
+    // Простая реализация worker для gif.js
+    // (содержимое взято из оригинального файла gif.worker.js)
+    importScripts('https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js');
+})();
+`;
+
+        // Создаём Blob и URL для worker'а
+        const blob = new Blob([workerScript], { type: 'application/javascript' });
+        const workerUrl = URL.createObjectURL(blob);
+
+        // Теперь будем использовать этот URL при создании GIF
+        const coverImage = document.getElementById('coverImage');
+        const imageInput = document.getElementById('imageInput');
+        const frameCountSlider = document.getElementById('frameCount');
+        const frameCountValue = document.getElementById('frameCountValue');
+        const fpsSlider = document.getElementById('fps');
+        const fpsValue = document.getElementById('fpsValue');
+        const durationInfo = document.getElementById('durationInfo');
+        const createGifBtn = document.getElementById('createGifBtn');
+        const progress = document.getElementById('progress');
+        const progressFill = document.getElementById('progressFill');
+        const status = document.getElementById('status');
+        const downloadContainer = document.getElementById('downloadContainer');
+        const downloadLink = document.getElementById('downloadLink');
+
+        let currentImageSrc = null;
+
+        // Обновление значений слайдеров
+        function updateValues() {
+            frameCountValue.textContent = frameCountSlider.value;
+            fpsValue.textContent = fpsSlider.value;
+            const duration = (frameCountSlider.value / fpsSlider.value).toFixed(1);
+            durationInfo.innerHTML = `⏱️ Длительность: ${duration}s`;
+        }
+
+        frameCountSlider.addEventListener('input', updateValues);
+        fpsSlider.addEventListener('input', updateValues);
+        updateValues();
+
+        // Загрузка изображения
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    currentImageSrc = event.target.result;
+                    coverImage.src = currentImageSrc;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Создание GIF
+        createGifBtn.addEventListener('click', async function() {
+            const frames = parseInt(frameCountSlider.value);
+            const fps = parseInt(fpsSlider.value);
+
+            // Проверяем, загружено ли изображение
+            if (!coverImage.complete || coverImage.naturalWidth === 0) {
+                alert('Пожалуйста, выберите изображение');
+                return;
+            }
+
+            // Скрываем старую ссылку и показываем прогресс
+            downloadContainer.style.display = 'none';
+            progress.style.display = 'block';
+            status.style.display = 'block';
+            status.textContent = '⏳ Подготовка...';
+            createGifBtn.disabled = true;
+            progressFill.style.width = '0%';
+
+            // Создаём канвас для рендеринга кадров
+            const canvas = document.createElement('canvas');
+            canvas.width = 300;
+            canvas.height = 300;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            // Инициализируем GIF
+            const gif = new GIF({
+                workers: 2,
+                quality: 10,        // качество (меньше = лучше)
+                width: 300,
+                height: 300,
+                workerScript: workerUrl  // используем наш встроенный worker
+            });
+
+            // Событие обновления прогресса (gif.js не имеет встроенного, поэтому будем сами)
+            let frameCount = 0;
+            const totalFrames = frames;
+
+            // Функция рисования кадра с заданным углом
+            function drawFrame(angle) {
+                ctx.clearRect(0, 0, 300, 300);
+                ctx.fillStyle = '#0a0a0a';
+                ctx.fillRect(0, 0, 300, 300);
+
+                ctx.save();
+                ctx.translate(150, 150);
+                ctx.rotate(angle);
+                ctx.translate(-150, -150);
+
+                ctx.drawImage(coverImage, 0, 0, 300, 300);
+
+                ctx.restore();
+
+                // Рисуем наклейку
+                ctx.beginPath();
+                ctx.arc(150, 150, 20, 0, Math.PI * 2);
+                ctx.fillStyle = '#0a0a0a';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+            }
+
+            // Добавляем кадры асинхронно, чтобы не блокировать UI
+            for (let i = 0; i < totalFrames; i++) {
+                const angle = (i / totalFrames) * Math.PI * 2;
+                drawFrame(angle);
+                gif.addFrame(canvas, { delay: 1000 / fps, copy: true });
+
+                frameCount++;
+                const percent = Math.round((frameCount / totalFrames) * 100);
+                progressFill.style.width = percent + '%';
+                status.textContent = `⏳ Создание GIF... ${percent}%`;
+
+                // Даём браузеру время отрисовать и обновить прогресс
+                await new Promise(resolve => setTimeout(resolve, 10));
+            }
+
+            // Завершаем создание GIF
+            gif.on('finished', function(blob) {
+                // Скрываем прогресс
+                progress.style.display = 'none';
+                status.style.display = 'none';
+                createGifBtn.disabled = false;
+
+                // Создаём ссылку для скачивания
+                const url = URL.createObjectURL(blob);
+                downloadLink.href = url;
+                downloadLink.download = 'vinyl-spin.gif';
+                downloadContainer.style.display = 'block';
+
+                // Очищаем URL после скачивания (необязательно)
+                downloadLink.onclick = function() {
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                };
+            });
+
+            gif.render();
+        });
+
+        // Очистка worker URL при выгрузке страницы
+        window.addEventListener('beforeunload', function() {
+            URL.revokeObjectURL(workerUrl);
+        });
+    })();
+</script>
+</body>
+</html>

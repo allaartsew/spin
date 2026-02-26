@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Создание анимированного GIF с вращающейся пластинкой. Загрузите изображение и этикетку, настройте параметры.">
+    <meta name="keywords" content="gif, анимация, вращение, пластинка, диск, этикетка, suno, vynil">
+    <meta name="author" content="Alla Artsew">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Название товара",
+  "image": "url_изображения",
+  "description": "Описание товара",
+  "offers": {
+    "@type": "Offer",
+    "price": "1000",
+    "priceCurrency": "RUB"
+  }
+}
+</script>
+    <!-- 
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+    -->
+    
+    <title>Suno Style Spin - GIF Creator с этикеткой</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="cover-wrapper">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Ccircle cx='150' cy='150' r='150' fill='%23333'/%3E%3Ctext x='150' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dominant-baseline='middle'%3EВыберите%20изображение%3C/text%3E%3C/svg%3E"
+             class="cover-image" id="coverImage" alt="Cover">
+    </div>
+
+    <div class="controls">
+        <h2>💿 Создание диска с этикеткой</h2>
+
+        <label>📁 Основное изображение (фон):</label>
+        <input type="file" id="imageInput" accept="image/*">
+
+        <label>🏷️ Дополнительное изображение (этикетка):</label>
+        <input type="file" id="overlayInput" accept="image/*">
+
+        <div class="row">
+            <input type="checkbox" id="enableOverlay" checked>
+            <label for="enableOverlay">Включить наложение этикетки</label>
+        </div>
+
+        <div class="row">
+            <input type="checkbox" id="hideCenterLabel">
+            <label for="hideCenterLabel">Скрыть центральное отверстие (если этикетка с дыркой)</label>
+        </div>
+
+        <label>🎚️ Прозрачность этикетки: <span id="opacityValue">1.0</span></label>
+        <input type="range" id="opacity" min="0" max="1" step="0.05" value="1">
+
+        <label>🔍 Масштаб этикетки: <span id="scaleValue">1.0</span></label>
+        <input type="range" id="scale" min="0.3" max="1.5" step="0.05" value="1.0">
+
+        <label>📐 Режим заполнения основного изображения:</label>
+        <select id="fitMode">
+            <option value="cover" selected>Заполнить круг (cover)</option>
+            <option value="contain">Вписать целиком (contain)</option>
+        </select>
+
+        <label>📊 Количество кадров: <span id="frameCountValue">20</span></label>
+        <input type="range" id="frameCount" min="10" max="40" value="20" step="1">
+
+        <label>⏱️ FPS: <span id="fpsValue">10</span></label>
+        <input type="range" id="fps" min="5" max="20" value="10" step="1">
+
+        <div class="fps-indicator" id="durationInfo">
+            ⏱️ Длительность: 2.0s
+        </div>
+
+        <button id="createGifBtn">🎬 Создать GIF</button>
+
+        <div class="progress" id="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="status" id="status">
+            ⚡ Создание GIF...
+        </div>
+
+        <div id="downloadContainer" style="display: none;">
+            <a id="downloadLink" class="download-btn">📥 Скачать GIF</a>
+        </div>
+
+        <div class="note">
+            ⚡ Этикетка должна быть PNG с прозрачностью для лучшего эффекта.<br>
+            Она будет вращаться вместе с диском.
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Vinyl Spin. Все права защищены. | <a href="#">Политика конфиденциальности</a></p>
+</footer>
+
+<!-- Подключаем gif.js и основной скрипт -->
+<script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
